@@ -279,15 +279,14 @@ To summarize, the \textbf{best possible strategy should balance three mechanisms
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Best possible strategy}
+\begin{frame}{Searching for the best strategy}
 \begin{itemize}
-  \item We can find the theoretically best possible arrangement of embeddings by changing their length and tilt, and scoring the final result using the binned decoder (with bins being in this case small 2D squares instead of extremely short line segments).
-  \item This kind of search results in the following arrangement:
+  \item Varying the embeddings' lengths and tilts, we search for the best arrangement for a binned decoder of a given resolution (with small 2D squares as bins):
 \end{itemize}
 \slidefig[0.56]{optimal_geometry.pdf}
 \end{frame}
 
-\begin{frame}{Best possible strategy}
+\begin{frame}{Searching for the best strategy}
 \begin{columns}[c]
 \begin{column}{0.54\textwidth}
 \begin{itemize}
