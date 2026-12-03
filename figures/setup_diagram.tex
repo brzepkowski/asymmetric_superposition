@@ -39,8 +39,9 @@
   \node[below] at (0,-1.85) {$x$};
   \node[above] at (0,8.4)   {$\hat{x}$};
   \draw[dashed, pivotalTaupe, line width=1.2pt] (-2.6,1.35) -- (-0.3,1.35);
-  \draw[dashed, pivotalTaupe, line width=1.2pt] (0.9,1.35) -- (2.6,1.35);
+  \draw[dashed, pivotalTaupe, line width=1.2pt] (0.9,1.35) -- (\ifdefined\withbottleneck 2.3\else 2.6\fi,1.35);
   \node[right, pivotalTaupe, sm] at (2.4,0) {encoder};
   \node[right, pivotalTaupe, sm, align=left] at (2.4,4.05) {decoder:\\ bilinear MLPs};
+  \ifdefined\withbottleneck \node[right, pivotalTaupe, sm] at (2.4,1.35) {bottleneck}; \fi
 \end{tikzpicture}
 \end{document}

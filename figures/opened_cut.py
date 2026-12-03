@@ -3,7 +3,8 @@
 #                      through the thin (f1, f3) strip; opened_geometry_plain is the same
 #                      frame without the cut and strip marks
 #   opened_decoded  -- the reading of feature 3 along that cut: the binned decoder
-#                      and the best fit from each polynomial class and the tied ReLU
+#                      and the best fit from each polynomial class and the tied ReLU;
+#                      opened_decoded_bilinear is the same frame without the tied ReLU
 #   opened_3d       -- each of those functions as a 3D surface over the hidden plane,
 #                      with the cut and the strip drawn on top, viewed from the f1 side
 #                      (f1 facing the reader, f2 right, f4 left)
@@ -83,12 +84,15 @@ ax.text(strip / 2, 0.4, "the strip", color=ORANGE, ha="center", va="top")
 ax.plot(ts, binned(cut)[:, 2], color=MUTED, lw=3.5, label="binned decoder $\\hat{x}_3$")
 for (deg, lbl), color in zip(CLASSES, BLUE_RAMP):
     ax.plot(ts, poly_predictor(z, x, deg)(cut)[:, 2], color=color, lw=2.2, label=lbl)
-ax.plot(ts, torch.relu(g * (cut @ W[:, 2]) + b), color=AQUA, lw=2.2, label="tied ReLU")
 ax.set_xlabel("position along the cut")
 ax.set_ylabel("predicted feature 3")
 ax.set_xlim(-0.2, 0.95)
 ax.set_ylim(-0.1, 0.42)
 ax.spines[["top", "right"]].set_visible(False)
+ax.legend(frameon=False, fontsize=9.5, loc="upper right")
+fig.savefig(OUT / "opened_decoded_bilinear.pdf")
+fig.savefig(OUT / "opened_decoded_bilinear.png", dpi=200)
+ax.plot(ts, torch.relu(g * (cut @ W[:, 2]) + b), color=AQUA, lw=2.2, label="tied ReLU")
 ax.legend(frameon=False, fontsize=9.5, loc="upper right")
 fig.savefig(OUT / "opened_decoded.pdf")
 fig.savefig(OUT / "opened_decoded.png", dpi=200)
